@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="max-w-4xl mx-auto px-6 py-20">
+
+    <div class="bg-white/5 border border-white/10 rounded-[35px] p-10 shadow-2xl">
+
+        <h1 class="text-5xl font-bold mb-4">
+            Edit <span class="text-pink-500">Product</span>
+        </h1>
+
+        <p class="text-gray-400 mb-10">
+            Update your beauty product details.
+        </p>
+
+        <form method="POST" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+
+            {% for field in form %}
+
+            <div>
+                <label class="block mb-2 text-gray-300">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.errors %}
+                <p class="text-red-400 text-sm mt-2">
+                    {{ field.errors }}
+                </p>
+                {% endif %}
+            </div>
+
+            {% endfor %}
+
+            <div class="flex gap-4">
+                <button type="submit"
+                        class="w-full py-4 rounded-2xl bg-pink-500 hover:bg-pink-600 transition font-semibold">
+                    Update Product
+                </button>
+
+                <a href="{% url 'seller_dashboard' %}"
+                   class="w-full text-center py-4 rounded-2xl border border-white/20 hover:border-pink-500 transition">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

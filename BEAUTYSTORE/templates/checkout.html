@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="min-h-screen flex items-center justify-center px-6 py-20">
+
+    <div class="w-full max-w-xl bg-white/5 border border-white/10 rounded-[35px] p-10 text-center shadow-2xl">
+
+        <h1 class="text-4xl font-bold mb-4">
+            Secure <span class="text-pink-500">Checkout</span>
+        </h1>
+
+        <p class="text-gray-400 mb-8">
+            Complete your BeautyLux payment securely with Razorpay.
+        </p>
+
+        <p class="text-gray-400 text-sm mb-2">
+            Razorpay Key: {{ razorpay_key }}
+        </p>
+
+        <p class="text-gray-400 text-sm mb-6">
+            Order ID: {{ payment.id }}
+        </p>
+
+        <h2 class="text-5xl font-bold mb-8">
+            ₹{{ total_price }}
+        </h2>
+
+        <button id="rzp-button"
+                class="w-full py-4 rounded-2xl bg-pink-500 hover:bg-pink-600 transition font-semibold">
+            Pay Now
+        </button>
+
+    </div>
+
+</section>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+    var options = {
+        "key": "{{ razorpay_key }}",
+        "amount": "{{ payment.amount }}",
+        "currency": "INR",
+        "name": "BeautyLux",
+        "description": "Luxury Beauty Product Payment",
+        "order_id": "{{ payment.id }}",
+
+        "handler": function (response) {
+            alert("Payment Successful");
+            window.location.href = "/payment-success/";
+        },
+
+        "theme": {
+            "color": "#ec4899"
+        }
+    };
+
+    document.getElementById('rzp-button').onclick = function (e) {
+
+        if (!options.key || !options.order_id) {
+            alert("Razorpay key or order id missing");
+            return;
+        }
+
+        var rzp1 = new Razorpay(options);
+        rzp1.open();
+
+        e.preventDefault();
+    };
+</script>
+
+{% endblock %}

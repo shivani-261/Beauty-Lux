@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="max-w-7xl mx-auto px-6 py-20">
+
+    <div class="mb-12">
+
+        <h1 class="text-5xl font-bold mb-4">
+            Seller <span class="text-pink-500">Orders</span>
+        </h1>
+
+        <p class="text-gray-400">
+            Manage all customer beauty product orders.
+        </p>
+
+    </div>
+
+    <div class="space-y-8">
+
+        {% for order in orders %}
+
+        <div class="bg-white/5 border border-white/10 rounded-[30px] p-6">
+
+            <div class="flex flex-col md:flex-row gap-6 items-center">
+
+                <img src="{{ order.product.image.url }}" class="w-40 h-40 object-cover rounded-3xl">
+
+                <div class="flex-1">
+
+                    <p class="text-pink-400 mb-2">
+                        {{ order.product.category }}
+                    </p>
+
+                    <h2 class="text-3xl font-bold mb-3">
+                        {{ order.product.name }}
+                    </h2>
+
+                    <div class="flex flex-wrap gap-6 text-gray-300 mb-5">
+
+                        <p>
+                            Buyer:
+                            <span class="text-white font-semibold">
+                                {{ order.buyer.username }}
+                            </span>
+                        </p>
+
+                        <p>
+                            Quantity:
+                            <span class="text-white font-semibold">
+                                {{ order.quantity }}
+                            </span>
+                        </p>
+
+                        <p>
+                            Total:
+                            <span class="text-white font-semibold">
+                                ₹{{ order.total_price }}
+                            </span>
+                        </p>
+
+                    </div>
+
+                    <div class="flex items-center gap-4">
+
+                        <p class="text-gray-300">
+                            Status:
+                        </p>
+
+                        <span class="px-4 py-2 rounded-full bg-pink-500 text-white">
+                            {{ order.status }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="bg-white/5 border border-white/10 rounded-[30px] p-12 text-center">
+
+            <h2 class="text-3xl font-bold mb-4">
+                No Orders Found
+            </h2>
+
+            <p class="text-gray-400">
+                Customer orders will appear here.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

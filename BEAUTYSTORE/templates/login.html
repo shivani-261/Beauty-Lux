@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="min-h-screen flex items-center justify-center px-6 py-20">
+
+    <div class="w-full max-w-xl bg-white/5 border border-white/10 rounded-[35px] p-10 shadow-2xl">
+
+        <h1 class="text-4xl font-bold mb-3 text-center">
+            Login <span class="text-pink-500">Account</span>
+        </h1>
+
+        <p class="text-gray-400 text-center mb-8">
+            Welcome back to BeautyLux
+        </p>
+        {% if error %}
+        <p class="text-red-400 text-center mb-4">
+            {{ error }}
+        </p>
+        {% endif %}
+        <form method="POST" class="space-y-5">
+            {% csrf_token %}
+
+            <input type="text" name="username" placeholder="Username" required
+                class="w-full px-5 py-4 rounded-2xl bg-black/40 border border-white/10 focus:border-pink-500 outline-none">
+
+            <input type="password" name="password" placeholder="Password" required
+                class="w-full px-5 py-4 rounded-2xl bg-black/40 border border-white/10 focus:border-pink-500 outline-none">
+
+            <button type="submit"
+                class="w-full py-4 rounded-2xl bg-pink-500 hover:bg-pink-600 transition font-semibold">
+                Login
+            </button>
+            <a href="/accounts/google/login/?prompt=select_account"
+                class="w-full flex items-center justify-center py-4 rounded-2xl border border-white/10 hover:border-pink-500 transition">
+
+                Continue with Google
+
+            </a>
+        </form>
+
+        <p class="text-center text-gray-400 mt-6">
+            New user?
+            <a href="{% url 'signup' %}" class="text-pink-400">Create Account</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

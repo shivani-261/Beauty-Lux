@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="max-w-7xl mx-auto px-6 py-24">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+        <div>
+            <p class="text-pink-400 text-lg mb-4">Luxury Beauty Marketplace</p>
+
+            <h1 class="text-5xl lg:text-7xl font-bold leading-tight mb-8">
+                Glow With
+                <span class="text-pink-500">Premium</span>
+                Beauty Products
+            </h1>
+
+            <p class="text-gray-400 text-lg leading-8 mb-10">
+                Discover skincare, makeup, fragrance, hair care and organic beauty
+                products with a premium shopping experience.
+            </p>
+
+            <div class="flex gap-5 flex-wrap">
+                <a href="#products" class="px-8 py-4 rounded-full bg-pink-500 hover:bg-pink-600 transition">
+                    Shop Now
+                </a>
+
+                <a href="#categories" class="px-8 py-4 rounded-full border border-white/20 hover:border-pink-500 transition">
+                    Explore Categories
+                </a>
+            </div>
+        </div>
+
+        <div class="bg-white/5 border border-white/10 rounded-[35px] p-5 shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200&auto=format&fit=crop"
+                class="rounded-[28px] w-full h-[520px] object-cover">
+        </div>
+
+    </div>
+</section>
+
+<section id="categories" class="max-w-7xl mx-auto px-6 pb-20">
+    <h2 class="text-3xl font-bold mb-10">Popular Categories</h2>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6 hover:-translate-y-2 transition">
+            <h3 class="text-xl font-semibold text-pink-400">Skincare</h3>
+            <p class="text-gray-400 mt-3">Luxury creams, serums and face care.</p>
+        </div>
+
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6 hover:-translate-y-2 transition">
+            <h3 class="text-xl font-semibold text-pink-400">Makeup</h3>
+            <p class="text-gray-400 mt-3">Premium lipstick, foundation and kits.</p>
+        </div>
+
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6 hover:-translate-y-2 transition">
+            <h3 class="text-xl font-semibold text-pink-400">Fragrance</h3>
+            <p class="text-gray-400 mt-3">Elegant perfume and luxury scents.</p>
+        </div>
+
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6 hover:-translate-y-2 transition">
+            <h3 class="text-xl font-semibold text-pink-400">Hair Care</h3>
+            <p class="text-gray-400 mt-3">Shampoo, serum and hair treatment.</p>
+        </div>
+    </div>
+</section>
+<!-- Products Section -->
+
+<section id="products" class="max-w-7xl mx-auto px-6 pb-24">
+
+    <div class="mb-16">
+
+        <form method="GET" class="grid md:grid-cols-3 gap-4 mb-10">
+
+            <input type="text" name="search" value="{{ search|default:'' }}" placeholder="Search beauty products..."
+                class="px-5 py-4 rounded-2xl bg-[#111111] border border-white/10 text-white outline-none focus:border-pink-500">
+
+            <select name="category" style="color: black;"
+                class="px-5 py-4 rounded-2xl bg-white border border-white/10 outline-none focus:border-pink-500">
+
+                <option value="">
+                    All Categories
+                </option>
+
+                <option value="Hair Care">
+                    Hair Care
+                </option>
+
+                <option value="Skincare">
+                    Skincare
+                </option>
+
+                <option value="Makeup">
+                    Makeup
+                </option>
+
+            </select>
+            <button type="submit" class="px-6 py-4 rounded-2xl bg-pink-500 hover:bg-pink-600 transition">
+                Apply Filter
+            </button>
+
+        </form>
+
+        <div class="flex justify-between items-center">
+
+            <h2 class="text-4xl font-bold">
+                Trending Products
+            </h2>
+
+            <a href="#" class="text-pink-400 hover:text-pink-300">
+                View All
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        {% for product in products %}
+
+        <div
+            class="bg-white/5 border border-white/10 rounded-[30px] overflow-hidden hover:-translate-y-3 transition duration-500 hover:shadow-2xl hover:shadow-pink-500/10">
+
+            <!-- Image -->
+            <div class="overflow-hidden">
+
+                <img src="{{ product.image.url }}"
+                    class="w-full h-72 object-cover hover:scale-110 transition duration-700">
+
+            </div>
+
+            <!-- Content -->
+            <div class="p-5">
+
+                <p class="text-pink-400 text-sm mb-2">
+                    {{ product.category }}
+                </p>
+
+                <a href="{% url 'product_detail' product.id %}">
+                    <h3 class="text-2xl font-semibold mb-3 hover:text-pink-400 transition">
+                        {{ product.name }}
+                    </h3>
+                </a>
+
+                <p class="text-gray-400 text-sm leading-6 mb-5">
+                    {{ product.description|truncatewords:12 }}
+                </p>
+
+                <div class="flex items-center justify-between mb-4">
+
+                    <h4 class="text-2xl font-bold">
+                        ₹{{ product.price }}
+                    </h4>
+
+                    <span class="text-xs px-3 py-1 rounded-full bg-green-500/20 text-green-400">
+                        In Stock
+                    </span>
+
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+
+                    <a href="{% url 'add_to_cart' product.id %}"
+                        class="text-center px-4 py-3 rounded-full bg-pink-500 hover:bg-pink-600 transition text-sm">
+                        Add Cart
+                    </a>
+
+                    <a href="{% url 'add_to_wishlist' product.id %}"
+                        class="text-center px-4 py-3 rounded-full border border-pink-500 text-pink-400 hover:bg-pink-500 hover:text-white transition text-sm">
+                        Wishlist
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="max-w-7xl mx-auto px-6 py-20">
+
+    <h1 class="text-5xl font-bold mb-4">
+        Buyer <span class="text-pink-500">Dashboard</span>
+    </h1>
+
+    <p class="text-gray-400 mb-10">
+        Explore products, manage wishlist and shopping cart.
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+        <a href="{% url 'cart' %}"
+            class="bg-white/5 border border-white/10 rounded-3xl p-8 hover:-translate-y-2 transition">
+            <h2 class="text-2xl font-bold mb-2">My Cart</h2>
+            <p class="text-gray-400">View selected products</p>
+        </a>
+
+        <a href="{% url 'wishlist' %}"
+            class="bg-white/5 border border-white/10 rounded-3xl p-8 hover:-translate-y-2 transition">
+            <h2 class="text-2xl font-bold mb-2">Wishlist</h2>
+            <p class="text-gray-400">Saved beauty products</p>
+        </a>
+
+        <a href="{% url 'home' %}"
+            class="bg-white/5 border border-white/10 rounded-3xl p-8 hover:-translate-y-2 transition">
+            <h2 class="text-2xl font-bold mb-2">Shop Products</h2>
+            <p class="text-gray-400">Continue shopping</p>
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

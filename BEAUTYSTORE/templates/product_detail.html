@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="max-w-7xl mx-auto px-6 py-20">
+
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+        <div class="bg-white/5 border border-white/10 rounded-[35px] p-5">
+            <img src="{{ product.image.url }}" class="w-full h-[600px] object-cover rounded-[28px]">
+        </div>
+
+        <div>
+            <p class="text-pink-400 text-lg mb-3">
+                {{ product.category }}
+            </p>
+
+            <h1 class="text-5xl font-bold mb-6">
+                {{ product.name }}
+            </h1>
+
+            <h2 class="text-4xl font-bold text-pink-400 mb-6">
+                ₹{{ product.price }}
+            </h2>
+
+            <p class="text-gray-400 text-lg leading-8 mb-8">
+                {{ product.description }}
+            </p>
+
+            <div class="mb-8">
+                {% if product.is_available %}
+                <span class="px-5 py-2 rounded-full bg-green-500/20 text-green-400">
+                    In Stock
+                </span>
+                {% else %}
+                <span class="px-5 py-2 rounded-full bg-red-500/20 text-red-400">
+                    Out of Stock
+                </span>
+                {% endif %}
+            </div>
+
+            <div class="flex flex-wrap gap-5">
+                <a href="{% url 'add_to_cart' product.id %}"
+                    class="px-8 py-4 rounded-full bg-pink-500 hover:bg-pink-600 transition">
+                    Add to Cart
+                </a>
+
+                <a href="{% url 'add_to_wishlist' product.id %}"
+                    class="px-8 py-4 rounded-full border border-pink-500 text-pink-400 hover:bg-pink-500 hover:text-white transition">
+                    Add to Wishlist
+                </a>
+                <a href="/" class="px-8 py-4 rounded-full border border-white/20 hover:border-pink-500 transition">
+                    Back
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="max-w-5xl mx-auto px-6 py-16">
+
+    <h2 class="text-4xl font-bold mb-10">
+        Customer <span class="text-pink-500">Reviews</span>
+    </h2>
+
+    <!-- Review Form -->
+
+    <div class="bg-white/5 border border-white/10 rounded-[30px] p-8 mb-12">
+
+        <form method="POST" class="space-y-6">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+            <div>
+
+                <label class="block mb-3 text-gray-300">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+            </div>
+
+            {% endfor %}
+
+            <button type="submit" class="px-8 py-4 rounded-2xl bg-pink-500 hover:bg-pink-600 transition">
+                Submit Review
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Reviews List -->
+
+    <div class="space-y-8">
+
+        {% for review in reviews %}
+
+        <div class="bg-white/5 border border-white/10 rounded-[30px] p-8">
+
+            <div class="flex justify-between items-center mb-4">
+
+                <h3 class="text-2xl font-bold">
+                    {{ review.user.username }}
+                </h3>
+
+                <span class="text-yellow-400 text-lg">
+                    ⭐ {{ review.rating }}/5
+                </span>
+
+            </div>
+
+            <p class="text-gray-300 leading-7">
+                {{ review.comment }}
+            </p>
+
+            <p class="text-gray-500 text-sm mt-5">
+                {{ review.created_at }}
+            </p>
+            {% if review.user == request.user %}
+
+            <a href="{% url 'delete_review' review.id %}" class="inline-block mt-4 text-red-400 hover:text-red-500">
+                Delete Review
+            </a>
+
+            {% endif %}
+
+        </div>
+
+        {% empty %}
+
+        <div class="bg-white/5 border border-white/10 rounded-[30px] p-10 text-center">
+
+            <h2 class="text-3xl font-bold mb-3">
+                No Reviews Yet
+            </h2>
+
+            <p class="text-gray-400">
+                Be the first to review this product.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

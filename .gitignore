@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+myvenv/
+venv/
+env/
+
+# Django
+*.log
+db.sqlite3
+media/
+
+# Static Files
+staticfiles/
+
+# Environment Variables
+.env
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# PythonAnywhere
+*.sqlite3
+
+# Migrations Cache
+*/__pycache__/
+
+# Uploaded Files
+*.zip
+*.rar
+
+# Node Modules (if frontend tools used)
+node_modules/
+
+# Tailwind Cache
+.cache/
+
+# Secret Files
+secret_key.txt
+
+# Coverage / Testing
+.coverage
+htmlcov/
+
+# Temporary Files
+*.tmp
+*.temp
